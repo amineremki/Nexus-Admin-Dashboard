@@ -1,0 +1,305 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<link rel="stylesheet" href="dashboard-2-.css">
+   
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+<title>dashboard-2-</title>
+</head>
+<body>
+    <div class="menu">
+        <ul>
+          <li class="profile">
+           
+         <div class="image-box">
+            <img src="user.png" alt="">
+           </div>
+           
+              <h2>User</h2>
+        
+          </li>
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+            <li>
+            <a href="#" class="active">
+                <i  class="fas fa-home"></i>
+                <p>dashboard</p>
+            </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class="fas fa-users"></i>
+                    <p>clients</p>
+                    
+                </a>
+            </li>
+        <li>
+            <a href="#">
+                <i class="fas fa-box"></i>
+            
+                <p>products</p>
+            </a>
+        </li>
+        
+         <li>
+            <a href="#">
+                <i class="fas fa-chart-bar"></i>
+            
+                <p>charts</p>
+            </a>
+        </li>
+         <li>
+            <a href="#">
+                <i class="fas fa-blog"></i>
+            
+                <p>posts</p>
+            </a>
+        </li>
+         <li>
+            <a href="#">
+                <i class="fas fa-heart"></i>
+            
+                <p>favorite</p>
+            </a>
+        </li>
+         <li>
+            <a href="#">
+                <i class="fa-solid fa-gear fa-fw"></i>
+            
+                <p>settings</p>
+            </a>
+        </li>
+         <li class="log-out">
+            <a href="#"  class="logout">
+                <i class="fas fa-sign-out-alt"></i>
+            
+                <p>log out</p>
+            </a>
+        </li>
+        
+        
+        
+        
+        
+        
+        
+        
+        </ul>
+
+    </div>
+
+ <div class="content">
+   
+
+<div class="title-info">
+     <p>dashboard</p>
+    <i class=' fas fa-home' ></i>
+</div>
+
+<div class="boxes">
+
+<div class="lesbox">
+
+<div class="lesbox1">
+
+<div class="box1">
+    <i class="fas fa-users"> </i>
+  <div class="texet1">
+      <p>users</p>
+    <span>100</span>
+  </div>
+</div>
+
+<div class="box2">
+<i class="fas fa-pen"></i>
+
+<div class="text2 ">
+    <p>posts</p>
+   <span>34</span>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="lesbox2">
+
+
+
+<div class="box3">
+    <i class="fas fa-chart-bar"></i>
+   <div class="text3">
+
+ <p>products</p>
+ <span>545</span>
+
+   </div>
+</div>
+
+<div class="box4">
+    <i class="fas fa-dollar"></i>
+   
+
+<div class="text4">
+      <p>revenue</p>
+  <span>
+    143$
+  </span>
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+<div class="after-info">
+     <p>products</p>
+    <i class=' fas fa-fw' ></i>
+</div>
+
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Count</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Gaming Mouse</td>
+                <td>25$</td>
+                <td>12</td>
+                <td class="is"><span class="status-ok">In Stock</span></td>
+            </tr>
+            <tr>
+                <td>Keyboard RGB</td>
+                <td>45$</td>
+                <td>5</td>
+                <td class="ls"><span class="status-low">Low Stock</span></td>
+            </tr>
+            <tr>
+                <td>Monitor 144Hz</td>
+                <td>150$</td>
+                <td>0</td>
+                <td class="os"><span class="status-empty">Out of Stock</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+
+
+
+</div> 
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    
+    const counters = document.querySelectorAll('.lesbox span');
+    
+    counters.forEach(counter => {
+        
+        const originalText = counter.innerText;
+        const target = parseFloat(originalText.replace(/[^0-9.]/g, ''));
+        const hasDollar = originalText.includes('$');
+        
+       
+        if (isNaN(target)) return;
+
+        let start = 0;
+        const duration = 2000; 
+        const startTime = performance.now();
+
+        const updateCounter = (currentTime) => {
+            const elapsedTime = currentTime - startTime;
+            const progress = Math.min(elapsedTime / duration, 1);
+            
+          
+            const currentNumber = Math.floor(progress * target);
+            
+           
+            counter.innerText = (hasDollar ? currentNumber + '$' : currentNumber);
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.innerText = originalText; 
+            }
+        };
+
+        requestAnimationFrame(updateCounter);
+    });
+});
+</script>
+</script>
+</body>
+</html>
